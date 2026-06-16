@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="script/style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <header class="cabecalho-sistema">
+        <h1>Página de Cadastro</h1>
+    </header>
+
+    <main class="conteudo-principal">
+        <div class="card-formulario">
+            <h2>Crie sua conta </h2>
+
+            <form id="formCadastro" method="POST" action="processa-cadastro.php">
+                <div class="grupo-campo">
+                    <label>Nome de Usuário</label>
+                    <input type="text" name="nome" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label>E-mail</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label>Senha</label>
+                    <input type="password" id="senha" name="senha" required>
+                    <p class="texto-ajuda">A senha deve ter no mínimo 8 caracteres, contendo letras maiúsculas, minúsculas e números.</p>
+                </div>
+
+                <button type="submit" class="btn-principal">Iniciar Jornada</button>
+            </form>
+
+            <p class="link-rodape">
+                Já possui uma conta? <a href="index-login.html">Faça login</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('formCadastro').addEventListener('submit', function(e) {
+            const senha = document.getElementById('senha').value;
+            const temOitoCaracteres = senha.length >= 8;
+            const temMaiuscula = /[A-Z]/.test(senha);
+            const temMinuscula = /[a-z]/.test(senha);
+            const temNumero = /[0-9]/.test(senha);
+
+            if (!temOitoCaracteres || !temMaiuscula || !temMinuscula || !temNumero) {
+                e.preventDefault(); 
+                alert('Sua senha não atende aos requisitos de segurança!\n\n- Mínimo de 8 caracteres\n- Pelo menos uma letra MAIÚSCULA\n- Pelo menos uma letra minúscula\n- Pelo menos um número');
+            }
+        });
+    </script>
+</body>
+</html>

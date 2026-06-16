@@ -1,0 +1,238 @@
+# 🎮 Gestão Gamificada
+
+Sistema web de gerenciamento de projetos e tarefas com elementos de gamificação — XP, níveis, títulos e histórico de conquistas. Desenvolvido em PHP com MySQL.
+
+---
+
+## 📋 Sobre o Projeto
+
+O **Gestão Gamificada** transforma o gerenciamento de tarefas numa experiência de jogo. Cada tarefa concluída recompensa o usuário com pontos de experiência (XP), que evoluem seu nível e desbloqueiam novos títulos. O progresso de cada projeto é acompanhado por uma barra de XP com meta configurável.
+
+---
+
+## ✨ Funcionalidades
+
+- ✅ Cadastro e login de usuários com sessão segura
+- ✅ Criação e exclusão de projetos com barra de progresso de XP
+- ✅ Kanban com 4 colunas — A Fazer, Em Progresso, Em Revisão e Concluído
+- ✅ Criação, edição e exclusão de tarefas
+- ✅ Prazo nas tarefas com alertas visuais (vencida / vence hoje)
+- ✅ Sistema de XP — cada tarefa concluída dá XP ao usuário e ao projeto
+- ✅ Sistema de níveis e títulos (Iniciante → Aprendiz → Experiente → Veterano → Lenda)
+- ✅ Filtro de tarefas por projeto
+- ✅ Página de perfil com estatísticas e histórico de conquistas
+- ✅ Alertas de feedback para ações do usuário
+- ✅ Layout responsivo (desktop e mobile)
+
+---
+
+## 🗂 Estrutura de Arquivos
+
+```
+gestaogame/
+│
+├── banco.sql                      # SQL completo para criar o banco
+├── README.md                      # Documentação do projeto
+├── .gitignore                     # Arquivos ignorados pelo Git
+│
+├── login.html                     # Tela de login
+├── cadastro.html                  # Tela de cadastro
+│
+├── dashboard.php                  # Página principal com kanban e perfil
+├── logout.php                     # Encerrar sessão
+│── perfil.php
+|
+├── criar_projeto.php              # Ação: criar projeto
+├── excluir_projeto.php            # Ação: excluir projeto
+│
+├── criar_tarefa.php               # Ação: criar tarefa
+├── editar.php              # Ação: editar tarefa
+├── excluir_tarefa.php             # Ação: excluir tarefa
+├── atualizar_status.php           # Ação: mover tarefa no kanban
+│
+├── processa-login.php            # Ação: processar formulário de login
+├── processa-cadastro.php         # Ação: processar formulário de cadastro
+│
+├── config/
+│   ├── conexao.php                # ⚠️ Não vai pro GitHub (credenciais)
+│   └── conexao.exemplo.php       # Modelo de conexão para configurar
+│
+└── script/
+    └── style.css/
+   
+```
+
+---
+
+## 🗄 Banco de Dados
+
+### Tabelas
+
+**`usuarios`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| usuario_id | INT PK | ID do usuário |
+| nome_usuario | VARCHAR(100) | Nome de exibição |
+| email | VARCHAR(100) | E-mail único |
+| senha | VARCHAR(255) | Senha criptografada |
+| xp_acumulado | INT | XP total do usuário |
+| criado_em | DATETIME | Data de cadastro |
+
+**`projetos`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| projeto_id | INT PK | ID do projeto |
+| usuario_id | INT FK | Dono do projeto |
+| nome_projeto | VARCHAR(100) | Nome do projeto |
+| descricao_projeto | TEXT | Descrição opcional |
+| xp_atual_projeto | INT | XP acumulado no projeto |
+| xp_meta_projeto | INT | Meta de XP do projeto |
+| criado_em | DATETIME | Data de criação |
+
+**`tarefas`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| tarefa_id | INT PK | ID da tarefa |
+| usuario_id | INT FK | Dono da tarefa |
+| projeto_id | INT FK | Projeto vinculado |
+| titulo_tarefa | VARCHAR(150) | Título da tarefa |
+| descricao_tarefa | TEXT | Descrição opcional |
+| status_tarefa | ENUM | a_fazer / em_progresso / revisao / concluido |
+| prioridade_tarefa | ENUM | baixa / media / alta |
+| xp_valor_tarefa | INT | XP que a tarefa vale |
+| prazo | DATE | Data limite (opcional) |
+| criado_em | DATETIME | Data de criação |
+
+**`recompensas`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| recompensa_id | INT PK | ID da recompensa |
+| projeto_id | INT FK | Projeto vinculado |
+| titulo_recompensa | VARCHAR(100) | Nome da recompensa |
+| descricao_recompensa | TEXT | Descrição opcional |
+| xp_necessario | INT | XP para desbloquear |
+
+**`log_atividades`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| log_id | INT PK | ID do log |
+| usuario_id | INT FK | Usuário que fez a ação |
+| tarefa_id | INT FK | Tarefa relacionada |
+| descricao_log | VARCHAR(255) | Descrição da ação |
+| criado_em | DATETIME | Data da ação |
+
+**`membros_projeto`**
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| membro_projeto_id | INT PK | ID do membro |
+| usuario_id | INT FK | Usuário membro |
+| projeto_id | INT FK | Projeto vinculado |
+| cargo_membro | VARCHAR(100) | Cargo no projeto |
+
+---
+
+## ⚙️ Como Instalar e Rodar
+
+### Pré-requisitos
+- [XAMPP](https://www.apachefriends.org/) instalado (inclui PHP e MySQL)
+
+### Passo a passo
+
+**1. Clone o repositório**
+```bash
+git clone https://github.com/seu-usuario/gestaogame.git
+```
+
+Ou copie a pasta para:
+```
+C:/xampp/htdocs/gestaogame/
+```
+
+**2. Inicie o XAMPP**
+- Abra o XAMPP Control Panel
+- Clique em **Start** no Apache
+- Clique em **Start** no MySQL
+
+**3. Crie o banco de dados**
+- Acesse `http://localhost/phpmyadmin`
+- Clique em **SQL**
+- Cole o conteúdo do arquivo `banco.sql` e execute
+
+**4. Configure a conexão**
+- Copie o arquivo `config/conexao.exemplo.php`
+- Renomeie a cópia para `config/conexao.php`
+- Preencha com suas credenciais:
+
+```php
+<?php
+$host = 'localhost';
+$db   = 'gestaogame';
+$user = 'root';
+$pass = 'SUA_SENHA_AQUI';
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Erro de conexão: " . $e->getMessage());
+}
+?>
+```
+
+**5. Acesse no navegador**
+```
+http://localhost/gestaogame/login.html
+```
+
+---
+
+## 🎮 Como Usar
+
+1. **Cadastre-se** em `cadastro.html`
+2. **Faça login** em `login.html`
+3. **Crie um projeto** pela sidebar do dashboard
+4. **Adicione tarefas** com título, XP e prazo
+5. **Mova as tarefas** pelas colunas do kanban
+6. **Conclua tarefas** para ganhar XP e subir de nível
+7. **Acompanhe seu progresso** na aba de perfil
+
+---
+
+## 🏆 Sistema de Níveis e Títulos
+
+| Nível | Título | XP necessário |
+|---|---|---|
+| 1-2 | Iniciante | 0 - 199 XP |
+| 3-5 | Aprendiz | 200 - 499 XP |
+| 6-10 | Experiente | 500 - 999 XP |
+| 11-20 | Veterano | 1000 - 1999 XP |
+| 21+ | Lenda | 2000+ XP |
+
+---
+
+## 🚀 Melhorias Futuras
+
+- [ ] Múltiplos usuários por projeto (equipe)
+- [ ] Ranking entre membros da equipe
+- [ ] Badges e conquistas especiais
+- [ ] Gráfico de produtividade semanal
+- [ ] Notificações de prazo por e-mail
+- [ ] Comentários nas tarefas
+- [ ] Hospedagem online
+
+---
+
+## 🛠 Tecnologias Utilizadas
+
+- **PHP 8+** — back-end e lógica do sistema
+- **MySQL** — banco de dados relacional
+- **HTML5 + CSS3** — interface do usuário
+- **PDO** — conexão segura com o banco
+- **XAMPP** — ambiente de desenvolvimento local
+
+---
+
+## 📄 Licença
+
+Projeto desenvolvido para fins de aprendizado. Livre para uso e modificação.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="script/style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <header class="cabecalho-sistema">
+        <h1>Página de Login</h1>
+    </header>
+
+    <main class="conteudo-principal">
+        <div class="card-formulario">
+            <h2>Login</h2>
+
+            <form method="POST" action="processa-login.php">
+                <div class="grupo-campo">
+                    <label>E-mail</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="grupo-campo">
+                    <label>Senha</label>
+                    <input type="password" name="senha" required>
+                </div>
+
+                <button type="submit" class="btn-principal">Acessar Painel</button>
+            </form>
+
+            <p class="link-rodape">
+                Não tem uma conta? <a href="index-cadastro.html">Cadastre-se agora</a>
+            </p>
+        </div>
+    </main>
+    
+</body>
+</html>
